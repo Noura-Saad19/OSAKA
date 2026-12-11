@@ -1,5 +1,7 @@
 # OSAKA
 
+**Live:** https://noura-saad19.github.io/OSAKA/
+
 A one-page portfolio site built from the Osaka Bootstrap 4 template, kept as a layout exercise.
 
 The page is one scrolling document with sections for a hero slider, about, services, portfolio, prices, blog and contact, all reachable from the top menu.
