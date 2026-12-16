@@ -13,6 +13,7 @@ body{
     display: flex;
     align-items: center;
     height: 100vh;
+    position: relative;
 }
 header{
     
@@ -73,7 +74,7 @@ header{
 .title h2,.skills-title h2 ,.service-title h2 ,.protofilo-title h2 ,.price-title h2,.slideR-title h2,.blog-title h2 {
     text-align: center;
     color: #e6e6e6;
-    font-size: 5rem;
+    font-size: clamp(2.5rem, 9vw, 5rem);
     z-index: -1; 
     text-transform: uppercase;
     font-weight: 800;
@@ -100,8 +101,21 @@ header{
     color:#aaa;
 }
 .text-box{
-    border:10px solid rgb(250, 11, 111);
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 1 / 1;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: clamp(6px, 2.2vw, 10px) solid rgb(250, 11, 111);
     border-radius: 50%;
+}
+
+.text-box h6{
+    font-size: clamp(.7rem, 3vw, .875rem);
+    padding: 0 .25rem;
 }
 .text-box h6{
     font-size: .875rem;
@@ -189,10 +203,22 @@ header{
     padding-bottom: 2.5rem;
     text-align: center;
     transition: all .35s;
-    margin: 50px;
-    float: left;
-    width: 25%;
+    margin: 0;
+    flex: 1 1 240px;
+    max-width: 340px;
+}
 
+/* Price cards: one per row on phones, three across on wide screens, wrapping in between
+   instead of floating past the edge of the slide. */
+#prices .carousel-item {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 1rem 2.5rem;
+}
+
+#prices .carousel-item.active {
+    display: flex;
 }
 
 
@@ -359,9 +385,24 @@ section {
 #img-slider{
     background-image: url(../images/dark_dot.jpg);
 }
+.img-width{
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    padding: 1.5rem 0;
+}
+
+#img-slider .carousel-item.active{
+    display: flex;
+}
+
 .img-width img{
-    width: 15%;
-    padding: 50px;
+    width: auto;
+    max-width: 150px;
+    max-height: 64px;
+    padding: 0;
+    object-fit: contain;
 }
 
 #blogs{
@@ -401,6 +442,25 @@ transform: scale(1.1,1.1);
 }
 
 
+/* The contact row sits outside a .container, so the offset column pushed it past
+   the right edge and section{overflow:hidden} cut the contact details off. */
+#contacts > .row{
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#contacts .col-sm-12.offset-md-1{
+    width: 100%;
+    margin-left: 0;
+    padding: 0;
+}
+
+.contact-content{
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 3rem;
+}
+
 .contact-content .Name , .text-message , .email {
     padding: 10px;
     font-size: 15px;
@@ -433,4 +493,80 @@ color: white;
 
 .copy-rights p{
     font-size: .75rem;
+}
+@media (max-width: 767.98px) {
+    .contact-content{
+        margin: 0 auto;
+        padding: 1rem;
+    }
+}
+/* Section headings: the big watermark and the label sit on top of each other and the
+   intro line goes underneath, instead of the label landing on the paragraph once the
+   heading shrinks on a phone. */
+.title, .skills-title, .service-title, .protofilo-title, .price-title, .slideR-title, .blog-title{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+}
+
+.title h2, .skills-title h2, .service-title h2, .protofilo-title h2, .price-title h2, .slideR-title h2, .blog-title h2{
+    grid-row: 1;
+    grid-column: 1;
+    margin: 0;
+    z-index: auto;
+    line-height: 1.1;
+}
+
+.title h3, .skills-title h3, .service-title h3, .protofilo-title h3, .price-title h3, .slideR-title h3, .blog-title h3{
+    grid-row: 1;
+    grid-column: 1;
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    text-align: center;
+    line-height: 1.1;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.skills-title p, .service-title p, .protofilo-title p, .price-title p, .slideR-title p, .blog-title p{
+    grid-row: 2;
+    grid-column: 1;
+    margin: 0.5rem 0 0;
+}
+
+/* The burger was a dark icon on the black hero, so the menu looked missing on phones. */
+.navbar-toggler{
+    border-color: rgba(255, 255, 255, .6);
+}
+
+.navbar-toggler-icon{
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991.98px) {
+    #navbarSupportedContent{
+        background-color: rgba(0, 0, 0, .92);
+        border-radius: .5rem;
+        margin-top: .5rem;
+        padding: .5rem 1rem;
+    }
+
+    #navbarSupportedContent .nav-link{
+        text-align: center;
+        padding: .6rem 0;
+    }
+}
+/* The testimonials slide was padded twice (section + carousel-inner), which left the
+   card 144px wide on a phone. */
+#sliders{
+    padding: 3rem 0;
+}
+
+#sliders .carousel{
+    width: 100%;
+}
+
+#sliders .carousel-inner{
+    padding: 1.5rem .75rem 3rem;
 }
