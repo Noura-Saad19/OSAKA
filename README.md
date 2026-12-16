@@ -38,3 +38,5 @@ webfonts/                   the icon font files the stylesheet points at
 5. Stop the server with Ctrl+C in the terminal when you are done.
 
 No npm, no PHP, no database, no config file. Double-clicking `index.html` opens the page too; use the server if the icons come up as empty boxes, because some browsers refuse to load font files from a `file://` page.
+
+**Responsive layout:** the page was laid out for a desktop only. It now fits from a 360px phone up to a wide desktop: the price cards stack one per row on a phone and sit three across on a desktop, the skill circles stay round, the client logos keep their shape, the section headings shrink with the screen, the menu button is visible on the dark hero, and the testimonial and contact blocks use the full width instead of a narrow column. Nothing in the copy, the images or the Bootstrap version changed.
